@@ -238,7 +238,7 @@ const BYTE = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/
 
 function byte(str: string): boolean {
   // Base64 data may span multiple lines, but every line must be valid.
-  return str.split("\n").every((line) => BYTE.test(line))
+  return str.split(/\r?\n/).every((line) => BYTE.test(line))
 }
 
 const MIN_INT32 = -(2 ** 31)

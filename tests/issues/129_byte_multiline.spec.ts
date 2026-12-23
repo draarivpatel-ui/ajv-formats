@@ -15,6 +15,11 @@ describe("Issue #129, byte format must validate the entire string", () => {
     expect(byte("aGVsbG8=")).toBe(true)
   })
 
+  test("accepts multiline base64 with LF and CRLF line endings", () => {
+    expect(byte("aGVs\nbG8=")).toBe(true)
+    expect(byte("aGVs\r\nbG8=\r\n")).toBe(true)
+  })
+
   test("rejects invalid single-line base64", () => {
     expect(byte("not base64!")).toBe(false)
   })
